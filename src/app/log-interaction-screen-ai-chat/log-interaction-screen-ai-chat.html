@@ -1,0 +1,26 @@
+<div>
+    <div class="card-header">
+        <h4>AI Assistant</h4>
+        <p>Log Interaction via chat</p>
+    </div>
+
+    <div class="card-body">
+        <div class="card-example">
+            <p>Log interaction details here (e.g., "Met Dr.Smith, discussed Product X efficacy, positive sentiment,
+                shared
+                brochure") or ask for help.</p>
+        </div>
+
+        @for (description of descriptions; track $index) {
+        <div class="card-data">
+            <p>{{ description }}</p>
+        </div>
+        }
+    </div>
+
+    <div class="card-entry">
+        <input type="text" class="describe-entry" placeholder="Describe the interaction..."
+            [(ngModel)]="inputDescription" />
+        <button type="button" class="log-button" (click)="onLogClick()">Log</button>
+    </div>
+</div>

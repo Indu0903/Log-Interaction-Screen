@@ -1,0 +1,22 @@
+.containers{
+    display: flex;
+    gap: 15px;
+}
+
+.ai-chat{
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin: 10px;
+    width: 400px;
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+}
+
+.form-container{
+    /* padding: 20px; */
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin: 10px;
+}

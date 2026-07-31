@@ -1,0 +1,10 @@
+<div class="containers">
+    <div class="form-container">
+        <app-log-interaction-screen-form #formComp></app-log-interaction-screen-form>
+    </div>
+
+    <div class="ai-chat">
+        <app-log-interaction-screen-ai-chat
+            (log)="formComp.loadInteraction($event)"></app-log-interaction-screen-ai-chat>
+    </div>
+</div>

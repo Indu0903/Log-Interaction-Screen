@@ -1,0 +1,136 @@
+    <div class="form-header">
+        <h4>Interaction Log</h4>
+    </div>
+    <form [formGroup]="form" class="form">
+        <div class="form-row">
+            <div class="form-field">
+                <div>
+                    <label for="name">Name : </label>
+                </div>
+                <input id="name" type="text" formControlName="name" class="form-control" />
+            </div>
+
+            <div class="form-field">
+                <div>
+                    <label for="interactionType">Interaction Type</label>
+                </div>
+                <select id="interactionType" formControlName="interactionType" class="form-control">
+                    <option value="">Select an option</option>
+                    <option value="offline">Offline</option>
+                    <option value="online">Online</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-field">
+                <div><label for="date">Date</label></div>
+                <input id="date" type="date" formControlName="date" class="form-control" />
+            </div>
+
+            <div class="form-field">
+                <div><label for="time">Time</label></div>
+                <input id="time" type="time" formControlName="time" class="form-control" />
+            </div>
+        </div>
+
+        <div class="form-field">
+            <div>
+                <label for="attendees">Attendees</label>
+            </div>
+            <div>
+                <input id="attendees" type="text" formControlName="attendees" class="form-control" />
+            </div>
+        </div>
+
+        <div class="form-field">
+            <div>
+                <label for="topics">Topics Discussed</label>
+            </div>
+            <textarea id="topics" rows="4" formControlName="topics" class="form-control"></textarea>
+        </div>
+        <div class="form-field">
+            <div>
+                <label for="sharedFiles">Materials Shared / Samples Distributed</label>
+            </div>
+            <!-- <div>
+                        <input id="sharedFiles" type="file" formControlName="sharedFiles" class="form-control" />
+                    </div> -->
+
+            <div class="card">
+
+                <div class="card-header">
+                    <h5>Materials Shared</h5>
+
+                    <button type="button" (click)="openFilePicker(materialInput)">
+                        🔍 Search/Add
+                    </button>
+
+                    <input #materialInput type="file" hidden multiple (change)="onMaterialSelected($event)" />
+                </div>
+
+                @if (materials.length > 0) {
+                <ul>
+                    @for (material of materials; track material.id) {
+                    <li>
+                        <a [href]="material.fileUrl" target="_blank" rel="noreferrer">{{ material.fileName }}</a>
+                    </li>
+                    }
+                </ul>
+                } @else {
+                <p>No materials added.</p>
+                }
+
+            </div>
+            <div class="card">
+
+                <div class="card-header">
+                    <h5>Samples Distributed</h5>
+
+                    <button type="button" (click)="openFilePicker(sampleInput)">
+                        📦 Add Sample
+                    </button>
+
+                    <input #sampleInput type="file" hidden multiple (change)="onSampleSelected($event)" />
+                </div>
+
+                @if (samples.length > 0) {
+                <ul>
+                    @for (sample of samples; track sample.id) {
+                    <li>{{ sample.sampleName }}</li>
+                    }
+                </ul>
+                } @else {
+                <p>No samples added.</p>
+                }
+
+            </div>
+
+        </div>
+        <div class="form-field">
+            <div>
+                <label for="sentiment">Sentiment</label>
+            </div>
+            <input type="radio" id="positive" formControlName="sentiment" value="positive" /> Positive
+            <input type="radio" id="neutral" formControlName="sentiment" value="neutral" /> Neutral
+            <input type="radio" id="negative" formControlName="sentiment" value="negative" /> Negative
+        </div>
+
+        <div class="form-field">
+            <div>
+                <label for="outcomes">Outcomes</label>
+            </div>
+            <textarea id="outcomes" rows="4" formControlName="outcomes" class="form-control"
+                placeholder="Enter the outcomes of the interaction"></textarea>
+        </div>
+
+        <div class="form-field">
+            <div>
+                <label for="followUp">Follow-up Actions</label>
+            </div>
+            <textarea id="followUp" rows="4" formControlName="followUp" class="form-control"
+                placeholder="Enter the follow-up actions for the interaction"></textarea>
+        </div>
+
+        <button type="submit" (click)="onSave()">Save</button>
+    </form>
